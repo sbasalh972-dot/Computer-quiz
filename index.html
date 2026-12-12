@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار الحاسب الآلي</title>
+
+<style>
+body {
+direction: rtl;
+text-align: center;
+font-family: Arial;
+background: #eaf2ff;
+padding: 20px;
+}
+.container {
+background: white;
+padding: 25px;
+border-radius: 20px;
+max-width: 500px;
+margin: auto;
+}
+h1 { color: #3156a3; }
+.question {
+background: #f1f5ff;
+padding: 15px;
+border-radius: 12px;
+margin: 15px 0;
+}
+label {
+display: block;
+margin: 12px;
+}
+button {
+background: #3156a3;
+color: white;
+border: none;
+padding: 12px 25px;
+border-radius: 10px;
+font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>💻 اختبار الحاسب الآلي</h1>
+<p>مرحباً بك! اختبري معلوماتك في الحاسب.</p>
+<p>إعداد الطالبة: صبا الرضيمان</p>
+<p>الصف: أول ثانوي ٣</p>
+
+<form id="quiz">
+
+<div class="question">
+<p>1- ماذا تعني HTML؟</p>
+<label><input type="radio" name="q1" value="a"> لغة تصميم صفحات الويب</label>
+<label><input type="radio" name="q1" value="b"> لغة الرسم</label>
+<label><input type="radio" name="q1" value="c"> نظام تشغيل</label>
+</div>
+
+<div class="question">
+<p>2- ما وظيفة لوحة المفاتيح؟</p>
+<label><input type="radio" name="q2" value="a"> إدخال النصوص</label>
+<label><input type="radio" name="q2" value="b"> عرض الصور</label>
+<label><input type="radio" name="q2" value="c"> تشغيل الصوت</label>
+</div>
+
+<div class="question">
+<p>3- أي مما يلي متصفح إنترنت؟</p>
+<label><input type="radio" name="q3" value="a"> Word</label>
+<label><input type="radio" name="q3" value="b"> Google Chrome</label>
+<label><input type="radio" name="q3" value="c"> Paint</label>
+</div>
+
+<div class="question">
+<p>4- ماذا تعني CPU؟</p>
+<label><input type="radio" name="q4" value="a"> وحدة المعالجة المركزية</label>
+<label><input type="radio" name="q4" value="b"> الشاشة</label>
+<label><input type="radio" name="q4" value="c"> لوحة المفاتيح</label>
+</div>
+
+<button type="button" onclick="checkAnswers()">اعرض نتيجتي</button>
+</form>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+function checkAnswers() {
+let answers = {
+q1: "a",
+q2: "a",
+q3: "b",
+q4: "a"
+};
+
+let score = 0;
+
+for (let q in answers) {
+let selected = document.querySelector(
+'input[name="' + q + '"]:checked'
+);
+if (selected && selected.value === answers[q]) {
+score++;
+}
+}
+
+document.getElementById("result").innerHTML =
+"درجتك: " + score + " من 4 🌟";
+}
+</script>
+</body>
+</html>
